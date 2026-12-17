@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- Off duty, with Combat Extended: fetch ammo for the held gun up to the loadout's magazine count. -->
+	<ThinkTreeDef>
+		<defName>BambaLoadout_FulfilCEAmmo</defName>
+		<insertTag>Humanlike_PostDuty</insertTag>
+		<insertPriority>39</insertPriority>
+		<thinkRoot Class="BambaLoadout.CECompat.JobGiver_BambaLoadoutCEAmmo" />
+	</ThinkTreeDef>
+</Defs>

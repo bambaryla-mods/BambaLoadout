@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<AssemblyName>BambaLoadout</AssemblyName>
+		<RootNamespace>BambaLoadout</RootNamespace>
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+		<LangVersion>latest</LangVersion>
+		<Nullable>disable</Nullable>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<OutputPath>..\1.7\Assemblies\</OutputPath>
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<Optimize>true</Optimize>
+		<DebugType>portable</DebugType>
+		<GenerateDependencyFile>false</GenerateDependencyFile>
+		<EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+		<NoWarn>CS8632;CS0168;CS0219;CS0649;CS0169</NoWarn>
+		<RimWorldDir Condition="'$(RimWorldDir)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\..'))</RimWorldDir>
+	</PropertyGroup>
+	<ItemGroup>
+		<Compile Include="BambaLoadout\**\*.cs" />
+		<PackageReference Include="Lib.Harmony" Version="3.0.0-rc.2">
+			<ExcludeAssets>runtime</ExcludeAssets>
+			<PrivateAssets>all</PrivateAssets>
+		</PackageReference>
+		<Reference Include="Assembly-CSharp"><HintPath>$(RimWorldDir)\Assembly-CSharp.dll</HintPath><Private>False</Private></Reference>
+		<Reference Include="UnityStubs"><HintPath>$(RimWorldDir)\UnityStubs.dll</HintPath><Private>False</Private></Reference>
+		<Reference Include="Waylith"><HintPath>$(RimWorldDir)\Waylith.dll</HintPath><Private>False</Private></Reference>
+	</ItemGroup>
+</Project>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- Every pawn gets the loadout comp and tab through the abstract BasePawn; the tab shows only for player humanlikes. -->
+	<Operation Class="PatchOperationSequence">
+		<operations>
+			<li Class="PatchOperationConditional">
+				<xpath>Defs/ThingDef[@Name="BasePawn"]/comps</xpath>
+				<nomatch Class="PatchOperationAdd">
+					<xpath>Defs/ThingDef[@Name="BasePawn"]</xpath>
+					<value>
+						<comps />
+					</value>
+				</nomatch>
+			</li>
+			<li Class="PatchOperationAdd">
+				<xpath>Defs/ThingDef[@Name="BasePawn"]/comps</xpath>
+				<value>
+					<li Class="BambaLoadout.CompProperties_BambaLoadout" />
+				</value>
+			</li>
+			<li Class="PatchOperationAdd">
+				<xpath>Defs/ThingDef[@Name="BasePawn"]/inspectorTabs</xpath>
+				<value>
+					<li>BambaLoadout.ITab_BambaLoadout</li>
+				</value>
+			</li>
+		</operations>
+	</Operation>
+</Patch>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- Off duty: fetch the loadout's weapons and support item. -->
+	<ThinkTreeDef>
+		<defName>BambaLoadout_Fulfil</defName>
+		<insertTag>Humanlike_PostDuty</insertTag>
+		<insertPriority>40</insertPriority>
+		<thinkRoot Class="ThinkNode_Priority">
+			<subNodes>
+				<li Class="BambaLoadout.JobGiver_BambaLoadoutWeapons" />
+				<li Class="BambaLoadout.JobGiver_BambaLoadoutItems" />
+			</subNodes>
+		</thinkRoot>
+	</ThinkTreeDef>
+</Defs>

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BambaLoadout</title>
+<meta name="description" content="A RimWorld 1.7 mod: pick the weapons, clothes and support item each colonist should have, and they fetch them when off duty.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">BambaLoadout</a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#tab">The Loadout tab</a>
+      <a href="#clothes">Clothes</a>
+      <a href="#weapons">Weapons and support</a>
+      <a href="#ammo">Ammo</a>
+      <a href="#ce">Combat Extended</a>
+      <a href="#compat">Compatibility</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">RimWorld 1.7 mod</p>
+      <h1>BambaLoadout</h1>
+      <p class="lede">Pick the weapons, clothes and support item each colonist should have. When they are off duty, they go and get them.</p>
+      <p class="buttons">
+        <a class="btn primary" href="https://github.com/bambaryla-mods/BambaLoadout">Source on GitHub</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<main class="wrap">
+
+<section id="tab">
+  <h2>The Loadout tab</h2>
+  <p>Every colonist gets a <em>Loadout</em> tab. Weapons and the support item are on the left, clothing slots surround the colonist in the middle, and the list on the right shows what fits the slot you selected. Try it: select the Armor slot, then pick marine armor.</p>
+
+  <div class="demo" id="demo">
+    <div>
+      <p class="title">Primary</p>
+      <div class="item">Assault rifle<small>held</small></div>
+      <p class="title">Secondary</p>
+      <div class="item">Autopistol<small>carried</small></div>
+      <p class="title">Support</p>
+      <div class="pair"><div class="item">Go-juice<small>has 2</small></div><div class="item">2</div></div>
+    </div>
+    <div class="doll" id="doll">
+      <svg class="figure" viewBox="0 0 100 180" aria-hidden="true"><circle cx="50" cy="48" r="23"/><path d="M50 76c-25 0-33 17-33 44 0 24 12 36 33 36s33-12 33-36c0-27-8-44-33-44z"/></svg>
+    </div>
+    <div class="allowed" id="allowed" aria-live="polite"><p>This demo needs JavaScript.</p></div>
+    <div class="foot">Policy: Soldier</div>
+  </div>
+  <p class="caption">A demo with a few vanilla items and an example policy. In the game, the slots show item icons and the middle shows the colonist's portrait.</p>
+
+  <p>Each slot shows the status of its item:</p>
+  <table>
+    <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>wearing</td><td>The colonist has it on.</td></tr>
+      <tr><td>none available</td><td>There isn't an unforbidden one in the home area.</td></tr>
+      <tr><td>not allowed</td><td>The colonist's apparel policy excludes it.</td></tr>
+      <tr><td>blank</td><td>There is one in the home area, and the colonist hasn't put it on yet.</td></tr>
+    </tbody>
+  </table>
+  <p><em>Copy loadout to...</em> gives another colonist on the map the same loadout, replacing the one they had.</p>
+</section>
+
+<section id="clothes">
+  <h2>Clothes</h2>
+  <p>The apparel policy still decides what a colonist may wear. From what it allows, they choose your preferred items over anything else. Items the policy excludes are greyed out in the list, and slots you leave empty work as in vanilla.</p>
+  <p>Some items take more than one slot. Marine armor fills both Armor and Vest, so picking it removes a flak vest from the loadout. Flak pants go too, because they can't be worn under it. Pick the flak vest again and the marine armor is removed. The loadout never asks for two things that can't be worn together.</p>
+  <p class="note">There are seven standard slots: helmet, eyewear, shirt, armor, vest, belt and pants. Clothing that fits none of them, such as a face mask or a modded backpack, gets an extra slot.</p>
+</section>
+
+<section id="weapons">
+  <h2>Weapons and support</h2>
+  <dl class="rules">
+    <dt>Primary weapon</dt>
+    <dd>The colonist equips the best quality one they can reach in the home area. If they were holding their secondary, it goes into their pack. Any other weapon is dropped.</dd>
+    <dt>Secondary weapon</dt>
+    <dd>The colonist carries one in their pack. BambaLoadout doesn't make them switch to it in a fight.</dd>
+    <dt>Support item</dt>
+    <dd>A drug to carry, from 1 to 10 of it. Colonists refill it from storage. With Combat Extended you can pick grenades too.</dd>
+  </dl>
+  <p>Colonists only fetch gear while undrafted and off duty. They skip forbidden items and never take a weapon from another colonist. Colonists who are incapable of violence don't fetch weapons.</p>
+</section>
+
+<section id="ammo">
+  <h2>Ammo</h2>
+  <p>With BambaCombat or Combat Extended loaded, the tab also has an Ammo box. It shows the ammo type and how many rounds the colonist carries. Choose from 1 to 6 spare magazines (2 by default) and they restock from storage when off duty.</p>
+  <p class="note">Example: 3 magazines for a rifle with a 30-round magazine is 90 spare rounds.</p>
+</section>
+
+<section id="ce">
+  <h2>Combat Extended</h2>
+  <p>Combat Extended has its own loadouts, and colonists may drop gear theirs doesn't list. BambaLoadout copies the weapons, support item and ammo you pick into the colonist's Combat Extended loadout so they keep them.</p>
+  <ul>
+    <li>A colonist on Combat Extended's default loadout gets a new one of their own once you pick a weapon or support item.</li>
+    <li>If several colonists share a loadout, it lists the largest amount any of them needs.</li>
+    <li>Entries you added yourself are never removed or lowered. They are raised if your picks need more.</li>
+    <li>Changes you make in the Combat Extended loadout are not copied back.</li>
+  </ul>
+  <p>Colonists pick up their secondary weapon, support item and ammo only as far as Combat Extended's weight and bulk limits allow.</p>
+</section>
+
+<section id="compat">
+  <h2>Compatibility</h2>
+  <ul>
+    <li>Requires Harmony.</li>
+    <li>Works with modded weapons, drugs and clothing.</li>
+    <li>If you remove a mod, its items disappear from your loadouts and those slots go back to empty.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">BambaLoadout by Bambaryla · <a href="https://github.com/bambaryla-mods/BambaLoadout">GitHub</a>. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</div>
+  <div class="wrap other-mods">
+    <p class="other-mods-title">Other Bamba Mods</p>
+    <ul>
+      <li><a href="https://bambaryla-mods.github.io/AllBambaArmors/">Armors For All Tech Levels</a> <a class="ws" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3787547731">Workshop</a></li>
+      <li><a href="https://bambaryla-mods.github.io/AllBambaGuns/">Guns For All Tech Levels</a> <a class="ws" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3782391721">Workshop</a></li>
+      <li><a href="https://bambaryla-mods.github.io/AllBambaMelee/">Melee Weapons For All Tech Levels</a> <a class="ws" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3726524693">Workshop</a></li>
+      <li><a href="https://bambaryla-mods.github.io/AllBambaTurrets/">Turrets For All Tech Levels</a> <a class="ws" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3800286808">Workshop</a></li>
+      <li><a href="https://bambaryla-mods.github.io/RimworldBeyondOurReach/">Beyond Our Reach</a> <a class="ws" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3844019895">Workshop</a></li>
+      <li><a href="https://bambaryla-mods.github.io/ResourceGeneratorFramework/">Resource Generator Framework</a> <a class="ws" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3844014591">Workshop</a></li>
+      <li><a href="https://bambaryla-mods.github.io/rimworldExpeditions/">Expeditions</a> <a class="ws" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3843741355">Workshop</a></li>
+      <li><a href="https://bambaryla-mods.github.io/RimworldTechLeveler/">Tech Leveler</a> <a class="ws" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3828217997">Workshop</a></li>
+      <li><a href="https://bambaryla-mods.github.io/rimworldCommRecruiter/">Comm Recruiter</a></li>
+      <li><a href="https://bambaryla-mods.github.io/EvenMoreLinkables/">Even More Linkables</a> <a class="ws" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3536014093">Workshop</a></li>
+      <li><a href="https://bambaryla-mods.github.io/VanillaChemfuelExpandedPlusUltra/">Vanilla Chemfuel Expanded Plus Ultra</a> <a class="ws" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3231387549">Workshop</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  // Loadout tab demo. Same rules as the mod: an item fills every slot it fits and pushes out what can't be worn with it.
+  (function () {
+    var slots = [
+      ['Helmet', 'Overhead', 'Head'], ['Eyewear', 'EyeCover', 'Eyes'],
+      ['Shirt', 'OnSkin', 'Torso'], ['Armor', 'Shell', 'Torso'],
+      ['Vest', 'Middle', 'Torso'], ['Belt', 'Belt', 'Waist'],
+      ['Pants', 'OnSkin', 'Legs']
+    ];
+    // name, layers, body parts, state: worn / home (one is lying around) / none, excluded by the policy
+    var items = [
+      ['Cowboy hat', 'Overhead', 'Head', 'home', true],
+      ['Flak helmet', 'Overhead', 'Head', 'worn'],
+      ['Marine helmet', 'Overhead', 'Head', 'none'],
+      ['Blindfold', 'EyeCover', 'Eyes', 'none', true],
+      ['Button-down shirt', 'OnSkin', 'Torso Neck Shoulders Arms', 'worn'],
+      ['T-shirt', 'OnSkin', 'Torso Shoulders', 'home'],
+      ['Duster', 'Shell', 'Torso Neck Shoulders Arms Legs', 'home'],
+      ['Flak jacket', 'Shell', 'Torso Neck Shoulders Arms', 'none'],
+      ['Marine armor', 'Middle Shell', 'Torso Neck Shoulders Arms Legs', 'home'],
+      ['Parka', 'Shell', 'Torso Neck Shoulders Arms', 'home', true],
+      ['Flak vest', 'Middle', 'Torso Neck', 'worn'],
+      ['Shield belt', 'Belt', 'Waist', 'home', true],
+      ['Smokepop pack', 'Belt', 'Waist', 'home'],
+      ['Flak pants', 'OnSkin Middle', 'Legs', 'worn'],
+      ['Pants', 'OnSkin', 'Legs', 'home']
+    ].map(function (i) {
+      return { name: i[0], layers: i[1].split(' '), parts: i[2].split(' '), state: i[3], banned: !!i[4] };
+    });
+    var picks = {}, selected = null;
+    var doll = document.getElementById('doll'), allowed = document.getElementById('allowed');
+
+    function share(a, b) { return a.some(function (x) { return b.indexOf(x) >= 0; }); }
+    function fits(item, slot) { return item.layers.indexOf(slot[1]) >= 0 && item.parts.indexOf(slot[2]) >= 0; }
+    function remove(item) { slots.forEach(function (s) { if (picks[s[0]] === item) delete picks[s[0]]; }); }
+    function pick(item) {
+      Object.keys(picks).forEach(function (k) {
+        var other = picks[k];
+        if (other && other !== item && share(other.layers, item.layers) && share(other.parts, item.parts)) remove(other);
+      });
+      slots.forEach(function (s) { if (fits(item, s)) picks[s[0]] = item; });
+    }
+    function add(parent, tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text) e.textContent = text;
+      return parent.appendChild(e);
+    }
+    function status(item) {
+      if (!item) return ['', ''];
+      if (item.state === 'worn') return ['wearing', 'wearing'];
+      if (item.banned) return ['banned', 'not allowed'];
+      return item.state === 'none' ? ['none', 'none available'] : ['', ''];
+    }
+
+    var boxes = slots.map(function (s) {
+      var b = add(doll, 'button', 'slot');
+      b.type = 'button';
+      add(b, 'span', 'name', s[0]);
+      b.pref = add(b, 'span');
+      b.status = add(b, 'span', 'status');
+      b.onclick = function () { selected = s; draw(); };
+      return b;
+    });
+
+    function draw() {
+      slots.forEach(function (s, i) {
+        var item = picks[s[0]], st = status(item);
+        boxes[i].pref.textContent = item ? item.name : '-';
+        boxes[i].status.className = 'status ' + st[0];
+        boxes[i].status.textContent = st[1];
+        boxes[i].setAttribute('aria-pressed', s === selected);
+      });
+      allowed.textContent = '';
+      if (!selected) {
+        add(allowed, 'p', '', 'Click a slot to see what the policy allows for it.');
+        return;
+      }
+      add(allowed, 'p', '', 'Allowed: ' + selected[0]);
+      var clear = add(allowed, 'button', 'clear', 'Clear');
+      clear.type = 'button';
+      clear.onclick = function () { if (picks[selected[0]]) remove(picks[selected[0]]); draw(); };
+      var list = add(allowed, 'ul', 'list');
+      items.filter(function (i) { return fits(i, selected); }).forEach(function (item) {
+        var b = add(add(list, 'li'), 'button', '', item.name + (item.banned ? ' (excluded by policy)' : ''));
+        b.type = 'button';
+        b.disabled = item.banned;
+        b.setAttribute('aria-pressed', picks[selected[0]] === item);
+        b.onclick = function () { pick(item); draw(); };
+      });
+    }
+
+    // The shield belt was picked before the policy excluded it, so its slot reads "not allowed".
+    ['Flak helmet', 'Button-down shirt', 'Flak jacket', 'Flak vest', 'Shield belt', 'Flak pants'].forEach(function (n) {
+      pick(items.filter(function (i) { return i.name === n; })[0]);
+    });
+    draw();
+  })();
+
+  // Underlines the tab of the section in view.
+  (function () {
+    var tabs = document.querySelectorAll('.tabs a');
+    if (!('IntersectionObserver' in window) || !tabs.length) return;
+    var byId = {};
+    tabs.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        tabs.forEach(function (a) { a.classList.toggle('on', a === byId[e.target.id]); });
+      });
+    }, { rootMargin: '-15% 0px -75% 0px' });
+    Object.keys(byId).forEach(function (id) {
+      var s = document.getElementById(id);
+      if (s) io.observe(s);
+    });
+  })();
+</script>
+</body>
+</html>

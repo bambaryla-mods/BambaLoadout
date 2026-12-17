@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BambaLoadout_TabLoadout>Loadout</BambaLoadout_TabLoadout>
+	<BambaLoadout_Slot_Helmet>Helmet</BambaLoadout_Slot_Helmet>
+	<BambaLoadout_Slot_Eyewear>Eyewear</BambaLoadout_Slot_Eyewear>
+	<BambaLoadout_Slot_Armor>Armor</BambaLoadout_Slot_Armor>
+	<BambaLoadout_Slot_Vest>Vest</BambaLoadout_Slot_Vest>
+	<BambaLoadout_Slot_Shirt>Shirt</BambaLoadout_Slot_Shirt>
+	<BambaLoadout_Slot_Pants>Pants</BambaLoadout_Slot_Pants>
+	<BambaLoadout_Slot_Belt>Belt</BambaLoadout_Slot_Belt>
+	<BambaLoadout_Slot_Primary>Primary</BambaLoadout_Slot_Primary>
+	<BambaLoadout_Slot_Secondary>Secondary</BambaLoadout_Slot_Secondary>
+	<BambaLoadout_Slot_Support>Support</BambaLoadout_Slot_Support>
+	<BambaLoadout_Slot_Ammo>Ammo</BambaLoadout_Slot_Ammo>
+	<BambaLoadout_Status_Wearing>wearing</BambaLoadout_Status_Wearing>
+	<BambaLoadout_Status_NoneAvailable>none available</BambaLoadout_Status_NoneAvailable>
+	<BambaLoadout_Status_NotAllowed>not allowed</BambaLoadout_Status_NotAllowed>
+	<BambaLoadout_Status_Held>held</BambaLoadout_Status_Held>
+	<BambaLoadout_Status_Carried>carried</BambaLoadout_Status_Carried>
+	<BambaLoadout_Status_Has>has {0}</BambaLoadout_Status_Has>
+	<BambaLoadout_NoPreference>no preference</BambaLoadout_NoPreference>
+	<BambaLoadout_Clear>Clear</BambaLoadout_Clear>
+	<BambaLoadout_AllowedFor>Allowed: {0}</BambaLoadout_AllowedFor>
+	<BambaLoadout_SelectSlotHint>Click a slot to see what the policy allows for it.</BambaLoadout_SelectSlotHint>
+	<BambaLoadout_ExcludedByPolicy>excluded by policy</BambaLoadout_ExcludedByPolicy>
+	<BambaLoadout_Policy>Policy: {0}</BambaLoadout_Policy>
+	<BambaLoadout_CopyLoadoutTo>Copy loadout to...</BambaLoadout_CopyLoadoutTo>
+	<BambaLoadout_Magazines>{0} magazines ({1} rounds)</BambaLoadout_Magazines>
+	<BambaLoadout_NoAmmoWeapon>no ammo weapon</BambaLoadout_NoAmmoWeapon>
+</LanguageData>

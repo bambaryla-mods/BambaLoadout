@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+	<name>BambaLoadout</name>
+	<author>Bambaryla</author>
+	<supportedVersions>
+		<li>1.7</li>
+	</supportedVersions>
+	<packageId>bambaryla.bambaloadout</packageId>
+	<description>Adds a Loadout tab where you pick each colonist's primary and secondary weapon, a support item to carry, and the clothes they should wear in each slot. Colonists fetch the gear when they are off duty. The apparel policy still decides what they may wear, and from what it allows they choose your picks first.
+
+With BambaCombat or Combat Extended you also set how many spare magazines they carry. With Combat Extended, colonists keep to its weight and bulk limits when they pick up the secondary weapon, support item and ammo, and your weapon, support item and ammo picks are copied into their Combat Extended loadout.</description>
+	<modDependencies>
+		<li>
+			<packageId>brrainz.harmony</packageId>
+			<displayName>Harmony</displayName>
+			<steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+		</li>
+	</modDependencies>
+	<loadAfter>
+		<li>brrainz.harmony</li>
+		<li>CETeam.CombatExtended</li>
+	</loadAfter>
+</ModMetaData>
